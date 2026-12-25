@@ -38,7 +38,6 @@ public class LoginTest {
         driver.findElement(By.id("login-button")).click();
     }
 
-    // 1. Hard Assert
     @Test(priority = 1)
     public void testLoginHardAssert() {
         doLogin("standard_user", "secret_sauce");
@@ -50,7 +49,6 @@ public class LoginTest {
         Assert.assertEquals(pageTitle, "Products", "Judul halaman bukan Products!");
     }
 
-    // 2. Soft Assert
     @Test(priority = 2)
     public void testLoginSoftAssert() {
         doLogin("standard_user", "secret_sauce");
@@ -67,14 +65,12 @@ public class LoginTest {
         softAssert.assertAll();
     }
 
-    // 3. DataProvider dari Excel
     @DataProvider(name = "loginData")
     public Object[][] getLoginData() {
         String filePath = "src/test/resources/testdata/login-data.xlsx";
         return ExcelUtils.getTestData(filePath, "sheet1");
     }
 
-    // 4. Data-Driven Test
     @Test(priority = 3, dataProvider = "loginData")
     public void testLoginDataDriven(String testCase, String username, String password, String expectedResult) {
         doLogin(username, password);
