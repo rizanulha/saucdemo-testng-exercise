@@ -13,13 +13,13 @@ public class ExcelUtils {
              Workbook workbook = new XSSFWorkbook(fis)) {
 
             Sheet sheet = workbook.getSheet(sheetName);
-            int rowCount = sheet.getLastRowNum();          // jumlah baris data (header index 0 gak keitung)
-            int colCount = sheet.getRow(0).getLastCellNum(); // jumlah kolom dari header
+            int rowCount = sheet.getLastRowNum();
+            int colCount = sheet.getRow(0).getLastCellNum();
 
             Object[][] data = new Object[rowCount][colCount];
-            DataFormatter formatter = new DataFormatter(); // aman buat baca semua tipe cell jadi String
+            DataFormatter formatter = new DataFormatter();
 
-            // Loop mulai dari i = 1 (karena baris 0 itu header)
+
             for (int i = 1; i <= rowCount; i++) {
                 Row row = sheet.getRow(i);
                 for (int j = 0; j < colCount; j++) {
